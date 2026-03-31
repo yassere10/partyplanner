@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Dashboard — Cafe Koz Party</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="brand-icon" style="width:56px;height:56px;font-size:18px;margin:0 auto 16px;">CK</div>
+                <h1 class="login-title">Cafe Koz Party</h1>
+                <p class="login-subtitle">26. Juni 2026 — Event Dashboard</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <select id="loginUser" class="input">
+                        <option value="">Select your name...</option>
+                        <option value="emil">Emil</option>
+                        <option value="mimo">Mimo</option>
+                        <option value="yasser">Yasser</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Access Code</label>
+                    <input type="password" id="loginCode" class="input" placeholder="Enter code" onkeydown="if(event.key==='Enter')attemptLogin()">
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;" onclick="attemptLogin()">Enter Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">CK</div>
+            <div>
+                <div class="brand-name">Cafe Koz</div>
+                <div class="brand-date">26. Juni 2026</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="overview">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Overview
+            </a>
+            <a href="#" class="nav-item" data-section="tasks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                Tasks
+            </a>
+            <a href="#" class="nav-item" data-section="team">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                Team
+            </a>
+            <a href="#" class="nav-item" data-section="drinks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l-1 9H9L8 2z"/><path d="M12 11v7"/><path d="M8 18h8"/></svg>
+                Drinks Calculator
+            </a>
+            <a href="#" class="nav-item" data-section="shopping">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Shopping List
+            </a>
+            <a href="#" class="nav-item" data-section="themes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Party Themes
+            </a>
+            <a href="#" class="nav-item" data-section="budget">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                Budget
+            </a>
+            <a href="#" class="nav-item" data-section="timeline">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Timeline
+            </a>
+            <a href="#" class="nav-item" data-section="vendors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                Vendors
+            </a>
+            <a href="#" class="nav-item" data-section="checklist">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Checklist
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="countdown" id="countdown"></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <div>
+                <h1 class="page-title" id="pageTitle">Overview</h1>
+                <p class="page-subtitle">Cafe Koz Party — 26. Juni 2026, Germany</p>
+            </div>
+            <div class="header-actions">
+                <div class="login-user-badge" id="userBadge" style="display:none;">
+                    <div class="user-avatar-sm" id="userAvatarSm"></div>
+                    <span id="userDisplayName"></span>
+                    <button class="btn-ghost" onclick="logout()" title="Logout">Logout</button>
+                </div>
+                <button class="btn btn-outline" onclick="exportData()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Export
+                </button>
+                <button class="btn btn-primary" onclick="showQuickAdd()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Quick Add Task
+                </button>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- OVERVIEW -->
+            <section id="section-overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon" style="background:#E8F5E9;color:#2E7D32;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-info"><div class="stat-value" id="statGuests">0</div><div class="stat-label">Expected Guests</div></div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:#E3F2FD;color:#1565C0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div class="stat-info"><div class="stat-value" id="statTasksDone">0/0</div><div class="stat-label">Tasks Completed</div></div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:#FFF3E0;color:#E65100;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div class="stat-info"><div class="stat-value" id="statBudget">&euro;0</div><div class="stat-label">Total Budget</div></div></div>
+                    <div class="stat-card"><div class="stat-icon" style="background:#FCE4EC;color:#C62828;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-info"><div class="stat-value" id="statDaysLeft">--</div><div class="stat-label">Days Until Event</div></div></div>
+                </div>
+                <div class="grid-2">
+                    <div class="card"><div class="card-header"><h3>Task Progress by Category</h3></div><div class="card-body" id="categoryProgress"></div></div>
+                    <div class="card"><div class="card-header"><h3>Upcoming Deadlines</h3></div><div class="card-body" id="upcomingDeadlines"><p class="empty-state">No tasks with deadlines yet</p></div></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Event Details</h3><button class="btn btn-sm btn-outline" onclick="editEventDetails()">Edit</button></div>
+                    <div class="card-body">
+                        <div class="detail-grid">
+                            <div class="detail-item"><span class="detail-label">Venue</span><span class="detail-value">Cafe Koz, Germany</span></div>
+                            <div class="detail-item"><span class="detail-label">Date</span><span class="detail-value">26. Juni 2026</span></div>
+                            <div class="detail-item"><span class="detail-label">Expected Guests</span><span class="detail-value" id="detailGuests">—</span></div>
+                            <div class="detail-item"><span class="detail-label">Event Type</span><span class="detail-value">Party</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TASKS -->
+            <section id="section-tasks" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Task Management</h3>
+                        <div class="header-controls">
+                            <select id="taskFilterCategory" class="input-sm" onchange="renderTasks()"><option value="all">All Categories</option></select>
+                            <select id="taskFilterStatus" class="input-sm" onchange="renderTasks()"><option value="all">All Status</option><option value="todo">To Do</option><option value="in-progress">In Progress</option><option value="done">Done</option></select>
+                            <button class="btn btn-primary btn-sm" onclick="openTaskModal()">+ New Task</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="task-columns">
+                            <div class="task-column"><div class="column-header"><span class="status-dot todo"></span> To Do <span class="count" id="countTodo">0</span></div><div class="task-list" id="listTodo"></div></div>
+                            <div class="task-column"><div class="column-header"><span class="status-dot in-progress"></span> In Progress <span class="count" id="countInProgress">0</span></div><div class="task-list" id="listInProgress"></div></div>
+                            <div class="task-column"><div class="column-header"><span class="status-dot done"></span> Done <span class="count" id="countDone">0</span></div><div class="task-list" id="listDone"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEAM -->
+            <section id="section-team" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Team Members</h3><button class="btn btn-primary btn-sm" onclick="openTeamModal()">+ Add Member</button></div>
+                    <div class="card-body"><div class="team-grid" id="teamGrid"><p class="empty-state">No team members added yet</p></div></div>
+                </div>
+            </section>
+
+            <!-- DRINKS -->
+            <section id="section-drinks" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Drinks & Alcohol Calculator</h3>
+                        <div class="header-controls">
+                            <span class="badge">German Market Prices 2026</span>
+                            <button class="btn btn-primary btn-sm" onclick="openAddDrinkModal()">+ Add Drink</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="drinks-config">
+                            <div class="config-row"><label>Expected Guests</label><input type="number" id="drinkGuests" class="input" value="50" min="1" max="5000" oninput="calculateDrinks()"></div>
+                            <div class="config-row"><label>Event Duration (hours)</label><input type="number" id="drinkHours" class="input" value="5" min="1" max="24" oninput="calculateDrinks()"></div>
+                            <div class="config-row"><label>Drinking Profile</label><select id="drinkProfile" class="input" onchange="calculateDrinks()"><option value="light">Light (Casual)</option><option value="moderate" selected>Moderate (Standard party)</option><option value="heavy">Heavy (Big celebration)</option></select></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <div class="card-header"><h3>Alcoholic Drinks</h3></div>
+                    <div class="card-body" id="alcoholList"></div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <div class="card-header"><h3>Non-Alcoholic Drinks</h3></div>
+                    <div class="card-body" id="nonAlcoholList"></div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <div class="card-header"><h3>Estimated Drinks Cost Summary</h3></div>
+                    <div class="card-body"><div class="cost-summary" id="drinksCostSummary"></div></div>
+                </div>
+            </section>
+
+            <!-- SHOPPING LIST -->
+            <section id="section-shopping" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Shopping List</h3>
+                        <div class="header-controls">
+                            <button class="btn btn-outline btn-sm" onclick="printShoppingList()">Print</button>
+                            <button class="btn btn-primary btn-sm" onclick="openCustomItemModal()">+ Add Custom Item</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size:13px;color:#888;margin-bottom:16px;">Auto-generated from your Drinks Calculator. Check items off as you buy them. Add custom items for non-drink supplies.</p>
+                        <div id="shoppingListContent"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THEMES -->
+            <section id="section-themes" class="section">
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header"><h3>Party Theme Proposals</h3></div>
+                    <div class="card-body">
+                        <p style="font-size:13px;color:#888;margin-bottom:20px;">Curated theme ideas for your Cafe Koz party. Click "Use This Theme" to save it as your selected theme and get a tailored decoration checklist.</p>
+                        <div class="selected-theme-banner" id="selectedThemeBanner" style="display:none;"></div>
+                    </div>
+                </div>
+                <div class="themes-grid" id="themesGrid"></div>
+            </section>
+
+            <!-- BUDGET -->
+            <section id="section-budget" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Budget Tracker</h3><button class="btn btn-primary btn-sm" onclick="openBudgetModal()">+ Add Expense</button></div>
+                    <div class="card-body">
+                        <div class="budget-overview">
+                            <div class="budget-bar-container"><div class="budget-bar" id="budgetBar" style="width:0%"></div></div>
+                            <div class="budget-stats">
+                                <div><span class="detail-label">Total Budget</span><span class="detail-value" id="budgetTotal">&euro;0</span></div>
+                                <div><span class="detail-label">Spent</span><span class="detail-value" id="budgetSpent">&euro;0</span></div>
+                                <div><span class="detail-label">Remaining</span><span class="detail-value" id="budgetRemaining">&euro;0</span></div>
+                            </div>
+                        </div>
+                        <div class="budget-input-row" style="margin-top:16px;"><label>Set Total Budget (&euro;)</label><input type="number" id="totalBudgetInput" class="input" value="2000" min="0" oninput="updateBudget()"></div>
+                        <table class="table" style="margin-top:20px;">
+                            <thead><tr><th>Category</th><th>Description</th><th>Amount</th><th>Actions</th></tr></thead>
+                            <tbody id="budgetTableBody"><tr><td colspan="4" class="empty-state">No expenses yet</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TIMELINE -->
+            <section id="section-timeline" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Event Day Timeline</h3><button class="btn btn-primary btn-sm" onclick="openTimelineModal()">+ Add Entry</button></div>
+                    <div class="card-body"><div class="timeline" id="timelineList"></div></div>
+                </div>
+            </section>
+
+            <!-- VENDORS -->
+            <section id="section-vendors" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Vendor & Supplier Management</h3><button class="btn btn-primary btn-sm" onclick="openVendorModal()">+ Add Vendor</button></div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead><tr><th>Vendor</th><th>Category</th><th>Contact</th><th>Status</th><th>Cost</th><th>Actions</th></tr></thead>
+                            <tbody id="vendorTableBody"><tr><td colspan="6" class="empty-state">No vendors added yet</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHECKLIST -->
+            <section id="section-checklist" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Master Event Checklist</h3><div class="header-controls"><span class="checklist-progress" id="checklistProgress">0% Complete</span></div></div>
+                    <div class="card-body" id="checklistBody"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Task Modal -->
+    <div class="modal-overlay" id="taskModal"><div class="modal">
+        <div class="modal-header"><h3 id="taskModalTitle">New Task</h3><button class="modal-close" onclick="closeModal('taskModal')">&times;</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="taskEditId">
+            <div class="form-group"><label>Task Title</label><input type="text" id="taskTitle" class="input" placeholder="e.g. Hire DJ for the night"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Category</label><select id="taskCategory" class="input"><option value="Security">Security</option><option value="Music & Entertainment">Music & Entertainment</option><option value="Cleaning">Cleaning</option><option value="Catering & Drinks">Catering & Drinks</option><option value="Decoration">Decoration</option><option value="Logistics">Logistics</option><option value="Marketing & Invites">Marketing & Invites</option><option value="Permits & Legal">Permits & Legal</option><option value="Tech & Equipment">Tech & Equipment</option><option value="Staff">Staff</option><option value="Other">Other</option></select></div>
+                <div class="form-group"><label>Priority</label><select id="taskPriority" class="input"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Assigned To</label><select id="taskAssignee" class="input"><option value="">Unassigned</option></select></div>
+                <div class="form-group"><label>Deadline</label><input type="date" id="taskDeadline" class="input"></div>
+            </div>
+            <div class="form-group"><label>Description</label><textarea id="taskDescription" class="input textarea" placeholder="Additional details..."></textarea></div>
+            <div class="form-group"><label>Status</label><select id="taskStatus" class="input"><option value="todo">To Do</option><option value="in-progress">In Progress</option><option value="done">Done</option></select></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('taskModal')">Cancel</button><button class="btn btn-primary" onclick="saveTask()">Save Task</button></div>
+    </div></div>
+
+    <!-- Team Modal -->
+    <div class="modal-overlay" id="teamModal"><div class="modal">
+        <div class="modal-header"><h3>Add Team Member</h3><button class="modal-close" onclick="closeModal('teamModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Name</label><input type="text" id="memberName" class="input" placeholder="Full name"></div>
+            <div class="form-group"><label>Role</label><select id="memberRole" class="input"><option>Event Manager</option><option>Security Lead</option><option>Security Staff</option><option>DJ / Music</option><option>Sound Engineer</option><option>Bartender</option><option>Cleaning Crew</option><option>Decorator</option><option>Logistics</option><option>Photographer</option><option>Volunteer</option><option>Other</option></select></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="memberPhone" class="input" placeholder="+49 ..."></div>
+            <div class="form-group"><label>Email</label><input type="email" id="memberEmail" class="input" placeholder="email@example.com"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('teamModal')">Cancel</button><button class="btn btn-primary" onclick="saveTeamMember()">Add Member</button></div>
+    </div></div>
+
+    <!-- Budget Modal -->
+    <div class="modal-overlay" id="budgetModal"><div class="modal">
+        <div class="modal-header"><h3>Add Expense</h3><button class="modal-close" onclick="closeModal('budgetModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Category</label><select id="expenseCategory" class="input"><option>Venue</option><option>Drinks & Alcohol</option><option>Food & Catering</option><option>Music / DJ</option><option>Security</option><option>Decoration</option><option>Equipment Rental</option><option>Cleaning</option><option>Marketing</option><option>Permits</option><option>Transport</option><option>Other</option></select></div>
+            <div class="form-group"><label>Description</label><input type="text" id="expenseDescription" class="input" placeholder="e.g. DJ booking fee"></div>
+            <div class="form-group"><label>Amount (&euro;)</label><input type="number" id="expenseAmount" class="input" min="0" step="0.01"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('budgetModal')">Cancel</button><button class="btn btn-primary" onclick="saveExpense()">Add Expense</button></div>
+    </div></div>
+
+    <!-- Timeline Modal -->
+    <div class="modal-overlay" id="timelineModal"><div class="modal">
+        <div class="modal-header"><h3>Add Timeline Entry</h3><button class="modal-close" onclick="closeModal('timelineModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-row"><div class="form-group"><label>Time</label><input type="time" id="timelineTime" class="input"></div><div class="form-group"><label>Responsible</label><select id="timelineResponsible" class="input"><option value="">—</option></select></div></div>
+            <div class="form-group"><label>Activity</label><input type="text" id="timelineActivity" class="input" placeholder="e.g. Doors open"></div>
+            <div class="form-group"><label>Notes</label><textarea id="timelineNotes" class="input textarea" placeholder="Optional details"></textarea></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('timelineModal')">Cancel</button><button class="btn btn-primary" onclick="saveTimelineEntry()">Add Entry</button></div>
+    </div></div>
+
+    <!-- Vendor Modal -->
+    <div class="modal-overlay" id="vendorModal"><div class="modal">
+        <div class="modal-header"><h3>Add Vendor</h3><button class="modal-close" onclick="closeModal('vendorModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Vendor / Company Name</label><input type="text" id="vendorName" class="input"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Category</label><select id="vendorCategory" class="input"><option>Drinks Supplier</option><option>Food / Catering</option><option>DJ / Music</option><option>Security Company</option><option>Cleaning Service</option><option>Equipment Rental</option><option>Decoration</option><option>Photography</option><option>Transport</option><option>Other</option></select></div>
+                <div class="form-group"><label>Status</label><select id="vendorStatus" class="input"><option>Contacted</option><option>Quote Received</option><option>Confirmed</option><option>Paid</option><option>Cancelled</option></select></div>
+            </div>
+            <div class="form-group"><label>Contact Info</label><input type="text" id="vendorContact" class="input" placeholder="Phone or email"></div>
+            <div class="form-group"><label>Estimated Cost (&euro;)</label><input type="number" id="vendorCost" class="input" min="0" step="0.01"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('vendorModal')">Cancel</button><button class="btn btn-primary" onclick="saveVendor()">Add Vendor</button></div>
+    </div></div>
+
+    <!-- Quick Add Modal -->
+    <div class="modal-overlay" id="quickAddModal"><div class="modal modal-sm">
+        <div class="modal-header"><h3>Quick Add Task</h3><button class="modal-close" onclick="closeModal('quickAddModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Task Title</label><input type="text" id="quickTaskTitle" class="input" placeholder="What needs to be done?"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Category</label><select id="quickTaskCategory" class="input"><option value="Security">Security</option><option value="Music & Entertainment">Music & Entertainment</option><option value="Cleaning">Cleaning</option><option value="Catering & Drinks">Catering & Drinks</option><option value="Decoration">Decoration</option><option value="Logistics">Logistics</option><option value="Marketing & Invites">Marketing & Invites</option><option value="Permits & Legal">Permits & Legal</option><option value="Tech & Equipment">Tech & Equipment</option><option value="Staff">Staff</option><option value="Other">Other</option></select></div>
+                <div class="form-group"><label>Assignee</label><select id="quickTaskAssignee" class="input"><option value="">Unassigned</option></select></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('quickAddModal')">Cancel</button><button class="btn btn-primary" onclick="quickSaveTask()">Add</button></div>
+    </div></div>
+
+    <!-- Edit Drink Modal -->
+    <div class="modal-overlay" id="editDrinkModal"><div class="modal">
+        <div class="modal-header"><h3 id="editDrinkTitle">Edit Drink</h3><button class="modal-close" onclick="closeModal('editDrinkModal')">&times;</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="editDrinkType"><input type="hidden" id="editDrinkIdx">
+            <div class="form-group"><label>Name</label><input type="text" id="editDrinkName" class="input"></div>
+            <div class="form-group"><label>Description</label><input type="text" id="editDrinkDetail" class="input"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Price per Unit (&euro;)</label><input type="number" id="editDrinkPrice" class="input" min="0" step="0.01"></div>
+                <div class="form-group"><label>Pfand / Deposit per Unit (&euro;)</label><input type="number" id="editDrinkPfand" class="input" min="0" step="0.01" value="0"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Unit (e.g. Flaschen, Dosen, kg)</label><input type="text" id="editDrinkUnit" class="input"></div>
+                <div class="form-group"><label>Override Quantity (leave 0 for auto)</label><input type="number" id="editDrinkQtyOverride" class="input" min="0" value="0"></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('editDrinkModal')">Cancel</button><button class="btn btn-primary" onclick="saveDrinkEdit()">Save</button></div>
+    </div></div>
+
+    <!-- Add Drink Modal -->
+    <div class="modal-overlay" id="addDrinkModal"><div class="modal">
+        <div class="modal-header"><h3>Add Custom Drink</h3><button class="modal-close" onclick="closeModal('addDrinkModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Type</label><select id="newDrinkType" class="input"><option value="alcoholic">Alcoholic</option><option value="nonAlcoholic">Non-Alcoholic</option></select></div>
+            <div class="form-group"><label>Name</label><input type="text" id="newDrinkName" class="input" placeholder="e.g. Aperol (1L)"></div>
+            <div class="form-group"><label>Description</label><input type="text" id="newDrinkDetail" class="input" placeholder="e.g. Aperol Spritz base"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Price per Unit (&euro;)</label><input type="number" id="newDrinkPrice" class="input" min="0" step="0.01"></div>
+                <div class="form-group"><label>Pfand / Deposit per Unit (&euro;)</label><input type="number" id="newDrinkPfand" class="input" min="0" step="0.01" value="0"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Unit (Flaschen, Dosen, etc.)</label><input type="text" id="newDrinkUnit" class="input" value="Flaschen"></div>
+                <div class="form-group"><label>Consumption per person/hour</label><input type="number" id="newDrinkRate" class="input" min="0" step="0.001" value="0.05"></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('addDrinkModal')">Cancel</button><button class="btn btn-primary" onclick="addNewDrink()">Add Drink</button></div>
+    </div></div>
+
+    <!-- Custom Shopping Item Modal -->
+    <div class="modal-overlay" id="customItemModal"><div class="modal modal-sm">
+        <div class="modal-header"><h3>Add Custom Item</h3><button class="modal-close" onclick="closeModal('customItemModal')">&times;</button></div>
+        <div class="modal-body">
+            <div class="form-group"><label>Item Name</label><input type="text" id="customItemName" class="input" placeholder="e.g. Paper cups, Napkins"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Quantity</label><input type="number" id="customItemQty" class="input" min="1" value="1"></div>
+                <div class="form-group"><label>Est. Price (&euro;)</label><input type="number" id="customItemPrice" class="input" min="0" step="0.01" value="0"></div>
+            </div>
+            <div class="form-group"><label>Category</label><select id="customItemCategory" class="input"><option>Supplies</option><option>Decoration</option><option>Food</option><option>Equipment</option><option>Other</option></select></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('customItemModal')">Cancel</button><button class="btn btn-primary" onclick="addCustomShoppingItem()">Add Item</button></div>
+    </div></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
