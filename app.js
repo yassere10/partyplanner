@@ -1,3 +1,9 @@
+// ===== SUPABASE =====
+const SUPABASE_URL = 'https://kcvymszaxhsgavktnhiz.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtjdnltc3pheGhzZ2F2a3RuaGl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI3NDYxODIsImV4cCI6MjA4ODMyMjE4Mn0.WB0_mlWVg7cohDefxmEfk-UQ0_1oqdqj0aCBx-rna9o';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let _saving = false;
+
 // ===== AUTH =====
 const AUTH_USERS = ['emil', 'mimo', 'yasser'];
 const AUTH_CODE = '102030';
@@ -222,9 +228,9 @@ const CHECKLIST_TEMPLATE = {
 };
 
 // ===== INIT =====
-function init() {
+async function init() {
     checkAuth();
-    loadState();
+    await loadState();
     setupNav();
     updateCountdown();
     setInterval(updateCountdown, 60000);
@@ -234,29 +240,79 @@ function init() {
     initChecklist();
     renderThemes();
     renderShoppingList();
+
+    // Real-time sync: when another user saves, update locally
+    sb.channel('app_state_changes')
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'app_state', filter: 'id=eq.cafekoz' }, (payload) => {
+            if (_saving) return; // ignore our own writes
+            if (payload.new && payload.new.data && Object.keys(payload.new.data).length > 0) {
+                state = { ...state, ...payload.new.data };
+                document.getElementById('totalBudgetInput').value = state.totalBudget;
+                renderAll();
+                calculateDrinks();
+                renderChecklist();
+                renderShoppingList();
+                renderThemes();
+            }
+        })
+        .subscribe();
 }
 
-function loadState() {
-    const saved = localStorage.getItem('cafekoz_party');
-    if (saved) {
-        const parsed = JSON.parse(saved);
-        state = { ...state, ...parsed };
-        document.getElementById('totalBudgetInput').value = state.totalBudget;
+async function loadState() {
+    // Try Supabase first
+    try {
+        const { data, error } = await sb
+            .from('app_state')
+            .select('data')
+            .eq('id', 'cafekoz')
+            .single();
+
+        if (!error && data && data.data && Object.keys(data.data).length > 0) {
+            state = { ...state, ...data.data };
+        } else {
+            // Fallback: migrate from localStorage if Supabase row is empty
+            const saved = localStorage.getItem('cafekoz_party');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+                await saveState(); // migrate up to Supabase
+            }
+        }
+    } catch (e) {
+        console.warn('Supabase load failed, using localStorage:', e);
+        const saved = localStorage.getItem('cafekoz_party');
+        if (saved) state = { ...state, ...JSON.parse(saved) };
     }
+
+    document.getElementById('totalBudgetInput').value = state.totalBudget;
+
     // Initialize drinks if not saved yet
     if (!state.drinks) {
         state.drinks = JSON.parse(JSON.stringify(DEFAULT_DRINKS));
-        // Add qtyOverride field
         state.drinks.alcoholic.forEach(d => { if (d.qtyOverride === undefined) d.qtyOverride = 0; if (d.pfand === undefined) d.pfand = 0; });
         state.drinks.nonAlcoholic.forEach(d => { if (d.qtyOverride === undefined) d.qtyOverride = 0; if (d.pfand === undefined) d.pfand = 0; });
-        saveState();
+        await saveState();
     }
     if (!state.customShoppingItems) state.customShoppingItems = [];
     if (!state.shoppingBought) state.shoppingBought = {};
 }
 
-function saveState() {
+async function saveState() {
+    // Always keep localStorage as backup
     localStorage.setItem('cafekoz_party', JSON.stringify(state));
+
+    // Write to Supabase
+    _saving = true;
+    try {
+        const { error } = await sb
+            .from('app_state')
+            .update({ data: state, updated_at: new Date().toISOString() })
+            .eq('id', 'cafekoz');
+        if (error) console.error('Supabase save error:', error);
+    } catch (e) {
+        console.error('Supabase save failed:', e);
+    }
+    _saving = false;
 }
 
 // ===== NAVIGATION =====
